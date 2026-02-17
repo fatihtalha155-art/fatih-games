@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatih Games</title>
+
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#0b141b;
+color:white;
+}
+
+/* NAVBAR */
+nav{
+background:#171a21;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+color:#66c0f4;
+}
+
+nav input{
+padding:8px;
+width:250px;
+border-radius:5px;
+border:none;
+}
+
+/* HERO */
+.hero{
+height:350px;
+background:linear-gradient(45deg,#0b141b,#1b2838);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+font-weight:bold;
+}
+
+/* GRID */
+.games{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+gap:25px;
+padding:40px;
+}
+
+/* CARD */
+.card{
+background:#1b2838;
+border-radius:10px;
+overflow:hidden;
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+box-shadow:0 0 20px #66c0f4;
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+}
+
+.card h3{
+padding:10px;
+}
+
+.card a{
+display:block;
+background:#66c0f4;
+color:black;
+text-align:center;
+padding:12px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* FOOTER */
+footer{
+background:#171a21;
+text-align:center;
+padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">🎮 Fatih Games</div>
+<input type="text" id="search" placeholder="Oyun ara..." onkeyup="searchGame()">
+</nav>
+
+<div class="hero">
+EN POPÜLER OYUNLAR
+</div>
+
+<div class="games" id="gameList"></div>
+
+<footer>
+© 2026 Fatih Games
+</footer>
+
+<script>
+const games = [
+{name:"GTA V",img:"https://picsum.photos/300?1",link:"https://store.steampowered.com"},
+{name:"Minecraft",img:"https://picsum.photos/300?2",link:"https://www.minecraft.net"},
+{name:"CS2",img:"https://picsum.photos/300?3",link:"https://store.steampowered.com"},
+{name:"Fortnite",img:"https://picsum.photos/300?4",link:"https://www.epicgames.com"},
+{name:"Forza Horizon",img:"https://picsum.photos/300?5",link:"https://store.steampowered.com"},
+{name:"Roblox",img:"https://picsum.photos/300?6",link:"https://www.roblox.com"}
+];
+
+function showGames(list){
+let html="";
+list.forEach(g=>{
+html+=`
+<div class="card">
+<img src="${g.img}">
+<h3>${g.name}</h3>
+<a href="${g.link}" target="_blank">İndir</a>
+</div>`;
+});
+document.getElementById("gameList").innerHTML=html;
+}
+
+function searchGame(){
+let val=document.getElementById("search").value.toLowerCase();
+showGames(games.filter(g=>g.name.toLowerCase().includes(val)));
+}
+
+showGames(games);
+</script>
+
+</body>
+</html>
